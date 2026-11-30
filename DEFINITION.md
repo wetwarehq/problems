@@ -77,7 +77,7 @@ A problem record is one JSON file `problems/<id>.json`, checked against [`schema
 | `condition` | P. `kind: predicate` when it is decidable, with an optional `python` lambda that `check.py` runs. Otherwise `kind: condition`, with a `stop` test and budget for any resolution that searches it |
 | `class` | the place from §3.1, plus the `basis` (a proof or citation) for it |
 | `solutions` | `known` solutions and whether the list is `complete` |
-| `resolutions` | known resolutions. Each has a `type` from §2 and, when it is code, the `revision` (commit) of the code and checker it used |
+| `resolutions` | known resolutions. Each has a `type` from §2 and, when it is code, the `revision` (commit: 40-hex SHA-1 or 64-hex SHA-256, as this repo uses) of the code and checker it used |
 | `analogies` | problems this one reduces to, giving the forward map Tₐ and the back map A |
 | `sources` | citations |
 

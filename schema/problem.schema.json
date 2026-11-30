@@ -51,7 +51,7 @@
         "properties": {
           "type": {"enum": ["routine", "trial", "analogy", "meta-trial", "meta-analogy"]},
           "description": {"type": "string", "minLength": 1},
-          "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+          "revision": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"}
         }
       }
     },
