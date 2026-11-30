@@ -12,8 +12,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python3 check.py --selftest
+      # The repo uses SHA-256 objects, which actions/checkout cannot fetch, so fetch it by hand.
+      - name: checkout
+        env:
+          REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: bearer $TOKEN" fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$REF"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+      - run: python3 --version && python3 check.py --selftest
