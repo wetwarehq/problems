@@ -10,7 +10,7 @@ A problem is freedom plus a condition, `π = x? P(x)`. This repo holds one JSON 
 | [`check.py`](check.py) | checks the records against the schema and the class rules, and runs each predicate up to its bound |
 
 ```sh
-python3 check.py --selftest   # Python 3.8+, standard library only
+python3 check.py --selftest   # Python 3.8+, standard library only; CI runs the same
 ```
 
 To add a problem, write `problems/<id>.json` and give it the smallest class known to contain it, with the `basis` for that class. Then run the checker.
