@@ -1,0 +1,38 @@
+{
+  "id": "square-equals-double",
+  "title": "A natural number whose square is its double",
+  "freedom": {
+    "set": "ℕ",
+    "encoding": "non-negative Python int",
+    "python": "lambda i: i"
+  },
+  "condition": {
+    "kind": "predicate",
+    "text": "x · x = 2 · x",
+    "python": "lambda x: x * x == 2 * x",
+    "bound": 10000
+  },
+  "class": "finite",
+  "basis": "x·x − 2·x = x·(x − 2) = 0 holds iff x = 0 or x = 2, so Σ = {0, 2} is finite and non-empty.",
+  "solutions": {
+    "known": [
+      0,
+      2
+    ],
+    "complete": true
+  },
+  "resolutions": [
+    {
+      "type": "analogy",
+      "description": "Factor: translate x? x·x = 2·x into x? [x = 0] ∨ [x = 2], resolve that by routine, and translate the solutions back with the identity (PT §3.4.12)."
+    },
+    {
+      "type": "trial",
+      "description": "Test x = 0, 1, 2, … against the predicate; for x > 2, x·x > 2·x, so stop at x = 3 (PT §3.3.2)."
+    }
+  ],
+  "analogies": [],
+  "sources": [
+    "Casares, Problem Theory, doi:10.6084/m9.figshare.4956353 §3.3.2, §3.4.12, §4.5.12"
+  ]
+}

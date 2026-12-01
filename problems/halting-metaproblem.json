@@ -1,0 +1,24 @@
+{
+  "id": "halting-metaproblem",
+  "title": "All valid resolutions of the halting problem",
+  "freedom": {
+    "set": "resolutions ℜ : 𝒫 → 2^S",
+    "encoding": "resolutions as Turing machines, encoded as for halting"
+  },
+  "condition": {
+    "kind": "condition",
+    "text": "ℜ(halting) = Σ(halting)",
+    "stop": "None. A candidate ℜ′ that emits a pair not yet emitted by a known valid ℜ cannot be rejected in finite time."
+  },
+  "class": "unresolvable",
+  "basis": "halting is resolvable but not expressible, so its metaproblem is solvable (PT §3.5.12) but not resolvable (PT §4.4.9).",
+  "solutions": {
+    "known": [],
+    "complete": false
+  },
+  "resolutions": [],
+  "analogies": [],
+  "sources": [
+    "Casares, Problem Theory, doi:10.6084/m9.figshare.4956353 §3.5.12, §4.4.9"
+  ]
+}

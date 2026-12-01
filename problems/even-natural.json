@@ -1,0 +1,36 @@
+{
+  "id": "even-natural",
+  "title": "An even natural number",
+  "freedom": {
+    "set": "ℕ",
+    "encoding": "non-negative Python int",
+    "python": "lambda i: i"
+  },
+  "condition": {
+    "kind": "predicate",
+    "text": "x mod 2 = 0",
+    "python": "lambda x: x % 2 == 0",
+    "bound": 10000
+  },
+  "class": "expressible",
+  "basis": "The predicate is total and decidable, so the problem is expressible (PT §3.1.6). Σ = {0, 2, 4, …} is infinite, so it is not finite (PT §4.5.12).",
+  "solutions": {
+    "known": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "complete": false
+  },
+  "resolutions": [
+    {
+      "type": "routine",
+      "description": "Enumerate 2·n for n = 0, 1, 2, …; this effective calculation proceeds forever towards the infinite Σ (PT §3.1.5)."
+    }
+  ],
+  "analogies": [],
+  "sources": [
+    "Casares, Problem Theory, doi:10.6084/m9.figshare.4956353 §3.1.5, §3.1.6, §4.5.12"
+  ]
+}

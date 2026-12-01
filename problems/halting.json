@@ -1,0 +1,31 @@
+{
+  "id": "halting",
+  "title": "A halting program-input pair",
+  "freedom": {
+    "set": "pairs ⟨m, w⟩ of a Turing machine m and an input tape w",
+    "encoding": "m as a Turing machine table run by lua/machine.lua in ramoncasares/UTM at 2c68e946a561c1b6657d865dc021e7a3deb0d4b4 (A Universal Turing Machine, doi:10.6084/m9.figshare.32261133), w as its tape string; GT puts the data encoding inside Turing completeness"
+  },
+  "condition": {
+    "kind": "condition",
+    "text": "m halts on w",
+    "stop": "Searching for halting pairs has no final stop (Σ is infinite). Testing one candidate ⟨m, w⟩ with budget b steps returns 'halts' or 'unknown at b', never 'does not halt'."
+  },
+  "class": "resolvable",
+  "basis": "Σ is recursively enumerable by dovetailed simulation, so it is resolvable (PT §4.4.4). It is not expressible, because its decision problem is unsolvable (PT §4.5.6, Corollary): 'program halting is a condition that cannot be expressed as a predicate' (PT page, after GT).",
+  "solutions": {
+    "known": [],
+    "complete": false
+  },
+  "resolutions": [
+    {
+      "type": "trial",
+      "description": "Dovetail: at stage k, run each of the first k pairs for k steps and emit every pair that halts. Every halting pair is eventually emitted, and no pair that runs forever ever is (PT §3.3.2, §4.4.4)."
+    }
+  ],
+  "analogies": [],
+  "sources": [
+    "Casares, Problem Theory, doi:10.6084/m9.figshare.4956353 §4.4.4, §4.5.6",
+    "Casares, Gödel Incompleteness and Turing Completeness, doi:10.6084/m9.figshare.25434994",
+    "https://www.ramoncasares.com/papers/PT.html"
+  ]
+}
